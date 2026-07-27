@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Bhowmick — Portfolio</title>
+<meta name="description" content="Rose Bhowmick — Final year Computer Science Engineering student. Portfolio, projects, resume and contact.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Rose Bhowmick — Portfolio">
+<meta property="og:description" content="Final year CSE student · Projects, skills, resume & contact.">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+<div id="loader">
+  <div class="loader-mark">ROSE BHOWMICK / LOADING</div>
+  <div class="loader-bar"></div>
+</div>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div id="toast-stack"></div>
+
+<!-- NAV -->
+<nav class="nav" id="siteNav">
+  <div class="wrap">
+    <a href="#top" class="brand">ROSE<span></span>BHOWMICK</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h2>
+A Final Year Computer Science Student passionate about creating responsive,
+user-friendly websites and web applications</h2>
+      <div class="hero-role"><span id="roleText"></span><span class="cursor-blink">&nbsp;</span></div>
+      <p class="lede">I'm Rose — I design and build web applications end-to-end, from database schema to the pixel on screen. Currently exploring AI, networking and data analytics alongside my B.Tech.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View projects →</a>
+        <a href="resume.html" target="_blank" class="btn btn-ghost">Open resume</a>
+      </div>
+    </div>
+    <div class="hero-photo-frame">
+      <img src="profile.jpeg" alt="Rose Bhowmick" width="450" height="500" class="hero-photo" onerror="this.parentElement.classList.add('no-photo')">
+      <div class="hero-photo-fallback"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">About</div>
+
+    <div class="about-grid">
+      <div class="about-card reveal reveal-left">
+        <div class="avatar"><span>ROSE</span></div>
+        <h3>Rose Bhowmick</h3>
+        <div class="role">Final Year CSE Student</div>
+        <ul class="about-facts">
+          <li>Location <b>Dibrugarh, Assam</b></li>
+          <li>University <b>DUIET, Dibrugarh Univ.</b></li>
+          <li>Graduating <b>2027</b></li>
+        </ul>
+      </div>
+      <div class="about-body reveal reveal-right">
+        <p>Computer Science Engineering student with a strong academic foundation and a genuine passion for software development and emerging technologies. I care about designing software that is efficient, scalable and actually pleasant for the person using it.</p>
+        <p>Along the way I've picked up strong analytical and problem-solving instincts, and I learn new stacks quickly — this portfolio itself doubles as a personal lab for trying out animation, UI systems, and eventually a full PHP + MySQL backend.</p>
+        <p>Outside of coursework, I've worked on social internships with the Public Health Engineering Department and Asha Old Age Home, and completed an academic internship at IIT Guwahati — experiences that taught me as much about people as they did about systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="section-title reveal">Tools I reach for</h2>
+    <p class="section-sub reveal">Core proficiency levels, plus the wider set of tools and interests I draw on.</p>
+
+    <div class="skills-grid">
+      <div>
+        <div class="skill-row"><div class="top"><b>Python</b><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-fill="90"></div></div></div>
+        <div class="skill-row"><div class="top"><b>C / C++</b><span>85%</span></div><div class="skill-track"><div class="skill-fill" data-fill="85"></div></div></div>
+        <div class="skill-row"><div class="top"><b>HTML / CSS / JavaScript</b><span>92%</span></div><div class="skill-track"><div class="skill-fill" data-fill="92"></div></div></div>
+        <div class="skill-row"><div class="top"><b>MySQL</b><span>78%</span></div><div class="skill-track"><div class="skill-fill" data-fill="78"></div></div></div>
+        <div class="skill-row"><div class="top"><b>R</b><span>70%</span></div><div class="skill-track"><div class="skill-fill" data-fill="70"></div></div></div>
+        <div class="skill-row"><div class="top"><b>Git</b><span>80%</span></div><div class="skill-track"><div class="skill-fill" data-fill="80"></div></div></div>
+        <div class="skill-row"><div class="top"><b>Linux</b><span>75%</span></div><div class="skill-track"><div class="skill-fill" data-fill="75"></div></div></div>
+        <div class="skill-row"><div class="top"><b>PHP</b><span>65%</span></div><div class="skill-track"><div class="skill-fill" data-fill="65"></div></div></div>
+        <div class="skill-row"><div class="top"><b>Database Design</b><span>70%</span></div><div class="skill-track"><div class="skill-fill" data-fill="70"></div></div></div>
+      </div>
+      <div class="chip-cloud">
+        <span class="chip reveal">Communication</span>
+        <span class="chip reveal">Time Management</span>
+        <span class="chip reveal">Organization</span>
+        <span class="chip reveal">Teamwork</span>
+        <span class="chip reveal">Creativity</span>
+        <span class="chip reveal">Problem Solving</span>
+        <span class="chip reveal">Leadership</span>
+        <span class="chip reveal">Adaptability</span>
+        <span class="chip reveal">Critical Thinking</span>
+        <span class="chip reveal">Collaboration</span>
+        <span class="chip reveal">Analytical Skills</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="eyebrow reveal">Projects</div>
+    <h2 class="section-title reveal">Selected work</h2>
+    <p class="section-sub reveal">A mix of course work and self-directed builds. Filter by category or search by name.</p>
+
+    <div class="search-row reveal">
+      <input type="text" id="projectSearch" placeholder="Search projects… (e.g. attendance, railway)">
+    </div>
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="systems">Systems</button>
+      <button class="filter-btn" data-filter="personal">Personal</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+
+
+      <article class="pcard" data-cat="web" data-name="attendance management system">
+        <span class="pnum"></span>
+        <h3>Attendance Management System</h3>
+        <p>A browser-based tool for teachers to mark attendance and manage class schedules efficiently, without a heavy back office system.</p>
+        
+      </article>
+
+      <article class="pcard" data-cat="systems" data-name="railway incident management safety monitoring system">
+        <span class="pnum"></span>
+        <h3>Railway Incident Management &amp; Safety Monitoring System</h3>
+        <p>A web-based system with a full frontend, backend, centralized database and cloud networking layer for reporting and monitoring railway incidents.</p>
+      
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section class="timeline-sec" id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="section-title reveal">Where I've spent my time</h2>
+    <p class="section-sub reveal">Internships and hands-on work outside the classroom.</p>
+
+    <div class="tl">
+      <div class="tl-item reveal"><span class="when">2025</span><h3>IIT Guwahati</h3><p>Academic internship focused on applied research and technical problem-solving.</p></div>
+      <div class="tl-item reveal"><span class="when">2025</span><h3>Asha Old Age Home</h3><p>Social internship — community engagement and service work.</p></div>
+      <div class="tl-item reveal"><span class="when">2024</span><h3>Public Health Engineering Department</h3><p>Social internship supporting departmental initiatives.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="timeline-sec">
+  <div class="wrap">
+    <div class="eyebrow reveal">Education</div>
+    <h2 class="section-title reveal">Academic background</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal"><span class="yr">2023–2027</span><h3>B.Tech, CSE</h3><p>DUIET, Dibrugarh University</p></div>
+      <div class="edu-card reveal"><span class="yr">2021–2023</span><h3>12th Standard</h3><p>Salt Brook Academy</p></div>
+      <div class="edu-card reveal"><span class="yr">2011–2021</span><h3>10th Standard</h3><p>Sampoorna Kendra Vidyalaya</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS + TESTIMONIALS -->
+<section class="timeline-sec">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <div class="eyebrow">Achievements</div>
+      <h2 class="section-title" style="font-size:26px;">Milestones</h2>
+      <div class="info-card" style="margin-bottom:14px;"><h3>Academic Internship — IIT Guwahati</h3><p>Selected for a research-oriented internship at one of India's premier technical institutes.</p></div>
+      <div class="info-card"><h3>Multi-discipline Project Work</h3><p>Delivered full-stack style projects spanning frontend, backend and database design while still in university.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME DOWNLOAD -->
+<section class="resume-cta">
+  <div class="wrap">
+    <div class="resume-box reveal">
+      <div class="file-chip">
+        <div class="file-icon"></div>
+        <div>
+          <h3>Rose_Bhowmick_Resume</h3>
+          <p>View it as a formatted page, or download a PDF copy for applications.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="resume.html" target="_blank" class="btn btn-ghost">View resume</a>
+        <button class="btn btn-primary" id="downloadBtn"><span class="dl-fill"></span><span class="btn-label">Download PDF ↓</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal reveal-left">
+      <div class="eyebrow">Contact</div>
+      <h2 class="section-title">Let's talk</h2>
+      <p class="section-sub">Open to internships, collaborations and interesting problems.</p>
+      <ul class="contact-info">
+        <li><div><b>Email</b>rosebhowmick5@gmail.com</div></li>
+        <li><div><b>Phone</b>+91 6002965072</div></li>
+        <li><div><b>Location</b>Dibrugarh, Assam</div></li>
+        <li><div><b>LinkedIn</b><a href="https://www.linkedin.com/in/rose-bhowmick" target="_blank">linkedin.com/in/rose-bhowmick</a></div></li>
+        <li><div><b>GitHub</b><a href="https://github.com/rosebhowmick" target="_blank">github.com/rosebhowmick</a></div></li>
+      </ul>
+    </div>
+    <form class="contact-form reveal reveal-right" id="contactForm" novalidate>
+      <div class="field" data-field="name">
+        <input type="text" name="name" placeholder="Your name" autocomplete="name">
+        <div class="err-msg">Please enter your name.</div>
+      </div>
+      <div class="field" data-field="email">
+        <input type="email" name="email" placeholder="Your email" autocomplete="email">
+        <div class="err-msg">Please enter a valid email address.</div>
+      </div>
+      <div class="field" data-field="message">
+        <textarea name="message" placeholder="Your message"></textarea>
+        <div class="err-msg">Please write a short message.</div>
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit" id="contactSubmit">
+        <span class="spinner"></span><span class="btn-label">Send message</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="flinks">
+      <a href="php/login.php">Log in</a><a href="php/signup.php">Sign up</a>
+    </div>
+    <small>© 2026 Portfolio</small>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

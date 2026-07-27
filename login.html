@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Rose Bhowmick</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+<div id="toast-stack"></div>
+
+<div class="auth-shell">
+  <div class="auth-blob"><i></i><i></i></div>
+  <div class="auth-card">
+  
+    <h1>Log in</h1>
+    
+
+    <form class="auth-form" id="loginForm" novalidate>
+      <div class="field" data-field="email">
+        <input type="email" name="email" placeholder="Email address" autocomplete="email">
+        <div class="err-msg">Enter a valid email address.</div>
+      </div>
+      <div class="field" data-field="password">
+        <div class="pw-wrap">
+          <input type="password" name="password" placeholder="Password" autocomplete="current-password">
+          <span class="pw-toggle" data-toggle="password">show</span>
+        </div>
+        <div class="err-msg">Password is required.</div>
+      </div>
+      <div class="remember-row">
+        <label><input type="checkbox" name="remember" style="width:auto;"> Remember me</label>
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit" id="loginSubmit">
+        <span class="spinner"></span><span class="btn-label">Log in</span>
+      </button>
+    </form>
+
+  
+    <p class="auth-alt">Don't have an account? <a href="signup.html">Sign up</a></p>
+
+  
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  // Password show/hide
+  document.querySelectorAll('[data-toggle]').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      const input = t.previousElementSibling;
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      t.textContent = showing ? 'show' : 'hide';
+    });
+  });
+
+  document.getElementById('forgotLink').addEventListener('click', (e)=>{
+    e.preventDefault();
+    showToast('Password reset requires the PHP backend — see the setup guide.', 'error');
+  });
+
+  const form = document.getElementById('loginForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    let valid = true;
+    const email = form.querySelector('[name=email]');
+    const password = form.querySelector('[name=password]');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    [[email, emailRe.test(email.value.trim())],
+     [password, password.value.length >= 4]].forEach(([field, ok])=>{
+      const wrap = field.closest('.field');
+      wrap.classList.toggle('error', !ok);
+      if(!ok){ valid = false; wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake'); }
+    });
+
+    if(!valid){ showToast('Check your email and password.', 'error'); return; }
+
+    const btn = document.getElementById('loginSubmit');
+    btn.classList.add('loading');
+
+    setTimeout(()=>{
+      btn.classList.remove('loading');
+      const users = JSON.parse(localStorage.getItem('portfolio-users') || '[]');
+      const match = users.find(u => u.email === email.value.trim());
+      if(match && match.password === password.value){
+        showToast('Logged in! Redirecting…', 'success');
+        setTimeout(()=> window.location.href = 'index.html', 900);
+      } else {
+        showToast('No matching demo account — try signing up first.', 'error');
+      }
+    }, 900);
+  });
+</script>
+</body>
+</html>

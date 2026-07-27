@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — Rose Bhowmick</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+<div id="toast-stack"></div>
+
+<div class="auth-shell">
+  <div class="auth-blob"><i></i><i></i></div>
+  <div class="auth-card">
+    <h1>Create account</h1>
+  
+
+    <form class="auth-form" id="signupForm" novalidate>
+      <div class="field" data-field="name">
+        <input type="text" name="name" placeholder="Full name" autocomplete="name">
+        <div class="err-msg">Enter your name.</div>
+      </div>
+      <div class="field" data-field="email">
+        <input type="email" name="email" placeholder="Email address" autocomplete="email">
+        <div class="err-msg">Enter a valid email address.</div>
+      </div>
+      <div class="field" data-field="password">
+        <div class="pw-wrap">
+          <input type="password" name="password" placeholder="Create password" autocomplete="new-password">
+          <span class="pw-toggle" data-toggle="password">show</span>
+        </div>
+        <div class="strength"><i id="strengthBar"></i></div>
+        <div class="err-msg">Use at least 6 characters.</div>
+      </div>
+      <div class="field" data-field="confirm">
+        <input type="password" name="confirm" placeholder="Confirm password" autocomplete="new-password">
+        <div class="err-msg">Passwords don't match.</div>
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit" id="signupSubmit">
+        <span class="spinner"></span><span class="btn-label">Create account</span>
+      </button>
+    </form>
+
+    <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+
+
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  document.querySelectorAll('[data-toggle]').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      const input = t.previousElementSibling;
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      t.textContent = showing ? 'show' : 'hide';
+    });
+  });
+
+  const pwInput = document.querySelector('[name=password]');
+  const bar = document.getElementById('strengthBar');
+  pwInput.addEventListener('input', ()=>{
+    const v = pwInput.value;
+    let score = 0;
+    if(v.length >= 6) score++;
+    if(v.length >= 10) score++;
+    if(/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+    if(/[^A-Za-z0-9]/.test(v)) score++;
+    const pct = [0, 25, 55, 80, 100][score];
+    const colors = ['#E5484D','#E5484D','#D4AF6A','#D4AF6A','#2f9e64'];
+    bar.style.width = pct + '%';
+    bar.style.background = colors[score];
+  });
+
+  const form = document.getElementById('signupForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    let valid = true;
+    const name = form.querySelector('[name=name]');
+    const email = form.querySelector('[name=email]');
+    const password = form.querySelector('[name=password]');
+    const confirm = form.querySelector('[name=confirm]');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    [[name, name.value.trim().length > 1],
+     [email, emailRe.test(email.value.trim())],
+     [password, password.value.length >= 6],
+     [confirm, confirm.value === password.value && confirm.value.length > 0]].forEach(([field, ok])=>{
+      const wrap = field.closest('.field');
+      wrap.classList.toggle('error', !ok);
+      if(!ok){ valid = false; wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake'); }
+    });
+
+    if(!valid){ showToast('Please fix the highlighted fields.', 'error'); return; }
+
+    const btn = document.getElementById('signupSubmit');
+    btn.classList.add('loading');
+
+    setTimeout(()=>{
+      btn.classList.remove('loading');
+      const users = JSON.parse(localStorage.getItem('portfolio-users') || '[]');
+      if(users.some(u => u.email === email.value.trim())){
+        showToast('That email is already registered — try logging in.', 'error');
+        return;
+      }
+      users.push({ name: name.value.trim(), email: email.value.trim(), password: password.value });
+      localStorage.setItem('portfolio-users', JSON.stringify(users));
+      showToast('Account created! Redirecting to login…', 'success');
+      setTimeout(()=> window.location.href = 'login.html', 1000);
+    }, 900);
+  });
+</script>
+</body>
+</html>
